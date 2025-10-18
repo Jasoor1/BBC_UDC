@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Поиск классификации УДК</h2>
+
+<form method="GET" action="{{ url_for('udk_index') }}" class="mb-3">
+    <div class="input-group mb-3">
+        <input type="text" class="form-control" name="q" placeholder="Введите запрос..." value="{{ request.args.get('q', '') }}">
+        <button type="submit" class="btn btn-primary">Обычный поиск</button>
+    </div>
+</form>
+
+<form method="POST" action="{{ url_for('ai_search_udk') }}" class="mb-3">
+    <div class="input-group">
+        <input type="text" class="form-control" name="query" placeholder="Введите запрос для ИИ..." required>
+        <button type="submit" class="btn btn-success">ИИ-поиск</button>
+    </div>
+</form>
+
+<hr>
+
+{% if result %}
+    <h3 class="mt-4">Результаты ИИ-поиска:</h3>
+    <ul class="list-group shadow-sm">
+        {% for row in result %}
+            <li class="list-group-item">
+                <strong>{{ row.udk_code }}</strong> — {{ row.category }}<br>
+                <small class="text-muted">Ключевые слова: {{ row.keywords }}</small>
+            </li>
+        {% endfor %}
+    </ul>
+    {% if debug %}
+        <div class="alert alert-secondary mt-3">
+            <b>ИИ предложил:</b><br>{{ debug }}
+        </div>
+    {% endif %}
+{% else %}
+    <ul class="list-group shadow-sm">
+        {% for udk in udk_list %}
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ udk.udk_code }}</strong> — {{ udk.category }}<br>
+                        <small class="text-muted">Ключевые слова: {{ udk.keywords }}</small>
+                    </div>
+                    {% if current_user.is_authenticated %}
+                    <div class="btn-group">
+                        <a href="{{ url_for('edit_udk', id=udk.id) }}" class="btn btn-sm btn-outline-warning">Редактировать</a>
+                        <form method="POST" action="{{ url_for('delete_udk', id=udk.id) }}" onsubmit="return confirm('Удалить запись?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                        </form>
+                    </div>
+                {% endif %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

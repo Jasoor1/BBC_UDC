@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+    <h2 class="mb-4">Об авторе</h2>
+    <img src="{{ url_for('static', filename='images/author.jpg') }}" alt="Фото автора" class="rounded-circle shadow mb-3" width="150" height="150">
+    <p class="lead">Привет! Меня зовут <strong>Имя Автора</strong>.</p>
+    <p>Я разработчик этого проекта и энтузиаст библиотечных систем. Моя цель — сделать поиск и использование классификаций ББК и УДК простым, удобным и современным.</p>
+    <p>Проект создан в образовательных целях и может быть полезен библиотекарям, студентам и исследователям.</p>
+    <hr>
+    <p>📧 Email: <a href="mailto:example@mail.com">example@mail.com</a></p>
+    <p>🌐 GitHub: <a href="https://github.com/username" target="_blank">github.com/username</a></p>
+</div>
+{% endblock %}

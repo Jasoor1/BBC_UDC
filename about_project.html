@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+    <h2 class="mb-4">О проекте</h2>
+    <p class="lead">Этот сайт создан для удобной работы с классификационными системами <strong>ББК</strong> и <strong>УДК</strong>.</p>
+    <p>Вы можете просматривать, добавлять и редактировать записи, а также изучать структуру классификаций.</p>
+    <p>Проект построен с использованием следующих технологий:</p>
+
+    <ul class="list-group list-group-flush text-start mx-auto" style="max-width: 400px;">
+        <li class="list-group-item">⚙️ <strong>Flask</strong> — веб-фреймворк Python</li>
+        <li class="list-group-item">🎨 <strong>Bootstrap 5</strong> — стилизация интерфейса</li>
+        <li class="list-group-item">🗄️ <strong>SQLite / SQLAlchemy</strong> — база данных</li>
+        <li class="list-group-item">🔐 <strong>Flask-Login</strong> — авторизация пользователей</li>
+    </ul>
+
+    <p class="mt-4">Проект находится в активной разработке и открыт для предложений по улучшению.</p>
+    <a class="btn btn-outline-primary mt-3" href="https://github.com/username/project" target="_blank">Исходный код на GitHub</a>
+</div>
+{% endblock %}
